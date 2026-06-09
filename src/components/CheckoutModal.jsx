@@ -15,6 +15,9 @@ function CheckoutModal({ step, setStep, cart, onClearCart, onClose }) {
   });
 
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [apiError, setApiError] = useState(null);
+  const [orderId, setOrderId] = useState('');
 
   // Cost calculations
   const subtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
@@ -74,7 +77,51 @@ function CheckoutModal({ step, setStep, cart, onClearCart, onClose }) {
   const handlePaymentSubmit = (e) => {
     e.preventDefault();
     if (validatePayment()) {
-      setStep(2); // Go to success
+      setSubmitting(true);
+      setApiError(null);
+
+      const payload = {
+        customer: {
+          name: formData.name,
+          email: formData.email,
+          address: formData.address,
+          city: formData.city,
+          zip: formData.zip
+        },
+        cart: cart,
+        payment: {
+          cardNumber: formData.cardNumber,
+          expiry: formData.expiry,
+          cvv: formData.cvv,
+          cardName: formData.cardName
+        }
+      };
+
+      fetch('/api/checkout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(res => {
+        if (!res.ok) {
+          return res.json().then(data => {
+            throw new Error(data.message || 'Payment processing failed');
+          });
+        }
+        return res.json();
+      })
+      .then(data => {
+        setOrderId(data.orderId);
+        setSubmitting(false);
+        setStep(2); // Go to success
+      })
+      .catch(err => {
+        console.error(err);
+        setApiError(err.message || 'Connection lost. Please try again.');
+        setSubmitting(false);
+      });
     }
   };
 
@@ -192,6 +239,21 @@ function CheckoutModal({ step, setStep, cart, onClearCart, onClose }) {
           <div>
             <h2 style={{ marginBottom: '24px' }}>Secure Payment</h2>
             <form className="checkout-form" onSubmit={handlePaymentSubmit}>
+              {apiError && (
+                <div style={{ 
+                  color: 'var(--danger)', 
+                  fontSize: '0.9rem', 
+                  padding: '12px', 
+                  background: 'rgba(239, 68, 68, 0.1)', 
+                  border: '1px solid rgba(239, 68, 68, 0.2)', 
+                  borderRadius: 'var(--radius-sm)', 
+                  textAlign: 'center',
+                  marginBottom: '10px' 
+                }}>
+                  {apiError}
+                </div>
+              )}
+              
               <div className="form-group">
                 <label>Cardholder Name</label>
                 <input
@@ -200,6 +262,7 @@ function CheckoutModal({ step, setStep, cart, onClearCart, onClose }) {
                   value={formData.cardName}
                   onChange={handleInputChange}
                   placeholder="e.g. JOHN DOE"
+                  disabled={submitting}
                 />
                 {errors.cardName && <span style={{ color: 'var(--danger)', fontSize: '0.8rem' }}>{errors.cardName}</span>}
               </div>
@@ -213,6 +276,7 @@ function CheckoutModal({ step, setStep, cart, onClearCart, onClose }) {
                   onChange={handleInputChange}
                   placeholder="1234 5678 1234 5678"
                   maxLength="19"
+                  disabled={submitting}
                 />
                 {errors.cardNumber && <span style={{ color: 'var(--danger)', fontSize: '0.8rem' }}>{errors.cardNumber}</span>}
               </div>
@@ -227,6 +291,7 @@ function CheckoutModal({ step, setStep, cart, onClearCart, onClose }) {
                     onChange={handleInputChange}
                     placeholder="MM/YY"
                     maxLength="5"
+                    disabled={submitting}
                   />
                   {errors.expiry && <span style={{ color: 'var(--danger)', fontSize: '0.8rem' }}>{errors.expiry}</span>}
                 </div>
@@ -239,17 +304,29 @@ function CheckoutModal({ step, setStep, cart, onClearCart, onClose }) {
                     onChange={handleInputChange}
                     placeholder="•••"
                     maxLength="4"
+                    disabled={submitting}
                   />
                   {errors.cvv && <span style={{ color: 'var(--danger)', fontSize: '0.8rem' }}>{errors.cvv}</span>}
                 </div>
               </div>
 
               <div style={{ marginTop: '24px', display: 'flex', gap: '12px' }}>
-                <button type="button" className="btn btn-secondary" onClick={() => setStep(0)} style={{ flex: 1 }}>
+                <button 
+                  type="button" 
+                  className="btn btn-secondary" 
+                  onClick={() => setStep(0)} 
+                  style={{ flex: 1 }}
+                  disabled={submitting}
+                >
                   Back to Shipping
                 </button>
-                <button type="submit" className="btn btn-primary" style={{ flex: 2 }}>
-                  Pay ${total.toFixed(2)}
+                <button 
+                  type="submit" 
+                  className="btn btn-primary" 
+                  style={{ flex: 2 }}
+                  disabled={submitting}
+                >
+                  {submitting ? "Processing..." : `Pay $${total.toFixed(2)}`}
                 </button>
               </div>
             </form>
@@ -262,13 +339,29 @@ function CheckoutModal({ step, setStep, cart, onClearCart, onClose }) {
               <Check size={40} style={{ strokeWidth: 3 }} />
             </div>
             <h2>Order Placed Successfully!</h2>
-            <p style={{ color: 'var(--text-secondary)', maxWidth: '400px', margin: '0 auto', fontSize: '0.95rem' }}>
-              Thank you for shopping at ValoStore, <strong>{formData.name}</strong>. A mockup confirmation and shipping tracking link has been sent to <strong>{formData.email}</strong>.
+            {orderId && (
+              <p style={{ 
+                fontFamily: 'var(--font-heading)',
+                fontSize: '0.9rem', 
+                color: 'var(--primary)', 
+                fontWeight: '700', 
+                background: 'rgba(99, 102, 241, 0.1)',
+                padding: '6px 14px',
+                borderRadius: '100px',
+                border: '1px solid rgba(99, 102, 241, 0.2)',
+                display: 'inline-block',
+                marginTop: '4px'
+              }}>
+                ORDER ID: {orderId}
+              </p>
+            )}
+            <p style={{ color: 'var(--text-secondary)', maxWidth: '400px', margin: '10px auto 0 auto', fontSize: '0.95rem' }}>
+              Thank you for shopping at ValoStore, <strong>{formData.name}</strong>. A confirmation email and tracking link has been sent to <strong>{formData.email}</strong>.
             </p>
             <button 
               className="btn btn-primary" 
               onClick={handleCompleteCheckout}
-              style={{ marginTop: '16px', padding: '12px 36px' }}
+              style={{ marginTop: '20px', padding: '12px 36px' }}
             >
               Continue Shopping
             </button>

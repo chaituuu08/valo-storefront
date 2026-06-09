@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import ProductCatalog from './components/ProductCatalog';
@@ -182,7 +182,7 @@ export const ProductImage = ({ type, className = "" }) => {
   );
 };
 
-const MOCK_PRODUCTS = [
+const MOCK_PRODUCTS_FALLBACK = [
   {
     id: 1,
     name: "AeroPulse Watch",
@@ -288,6 +288,9 @@ const MOCK_PRODUCTS = [
 ];
 
 function App() {
+  const [productsList, setProductsList] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [cart, setCart] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -295,6 +298,24 @@ function App() {
   const [activeProduct, setActiveProduct] = useState(null);
   const [checkoutStep, setCheckoutStep] = useState(null); // null, 0 (shipping), 1 (payment), 2 (success)
   const [cartOpen, setCartOpen] = useState(false);
+
+  useEffect(() => {
+    fetch('/api/products')
+      .then((res) => {
+        if (!res.ok) throw new Error('Network response error');
+        return res.json();
+      })
+      .then((data) => {
+        setProductsList(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error("Failed to load live product catalog:", err);
+        setError("Could not load products database. Reverting to local fallback data.");
+        setProductsList(MOCK_PRODUCTS_FALLBACK);
+        setLoading(false);
+      });
+  }, []);
 
   // Cart operations
   const handleAddToCart = (product) => {
@@ -343,7 +364,7 @@ function App() {
   };
 
   // Filter & Sort computation
-  const filteredProducts = MOCK_PRODUCTS.filter((product) => {
+  const filteredProducts = productsList.filter((product) => {
     const matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
     const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           product.description.toLowerCase().includes(searchQuery.toLowerCase());

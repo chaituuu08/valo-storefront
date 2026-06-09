@@ -1,0 +1,104 @@
+[
+  {
+    "id": 1,
+    "name": "AeroPulse Watch",
+    "category": "Wearables",
+    "price": 299.00,
+    "rating": 4.8,
+    "reviews": 142,
+    "imageType": "watch",
+    "tag": "Best Seller",
+    "description": "Premium smartwatch featuring an elegant curved AMOLED display, advanced multi-sport biometric sensors, blood oxygen tracking, sleep analytics, and an exceptional 7-day battery life with supercharge capabilities.",
+    "specs": [
+      { "name": "Display", "value": "1.43\" Curved AMOLED" },
+      { "name": "Battery Life", "value": "Up to 7 Days" },
+      { "name": "Water Resistance", "value": "5 ATM (50m)" },
+      { "name": "Sensors", "value": "PPG Heart Rate, SpO2, Accelerometer" }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "OmniSound Max Headphones",
+    "category": "Premium Tech",
+    "price": 349.00,
+    "rating": 4.9,
+    "reviews": 98,
+    "imageType": "headphones",
+    "tag": "Editor's Choice",
+    "description": "Studio-grade active noise canceling headphones featuring custom-tuned 40mm dynamic drivers, dynamic spatial head tracking, premium memory foam earcups, and an immersive sound stage engineered for pure acoustic clarity.",
+    "specs": [
+      { "name": "Driver Size", "value": "40mm Dynamic Drivers" },
+      { "name": "ANC Depth", "value": "Up to -42dB Active Cancel" },
+      { "name": "Battery Time", "value": "45 Hours (ANC Off)" },
+      { "name": "Connectivity", "value": "Bluetooth 5.3 & Ultra Low Latency Wireless" }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "NovaKey Zero Keyboard",
+    "category": "Premium Tech",
+    "price": 189.00,
+    "rating": 4.7,
+    "reviews": 64,
+    "imageType": "keyboard",
+    "tag": "New Arrival",
+    "description": "An ultra-compact 75% layout hot-swappable mechanical keyboard equipped with custom factory-lubed linear switches, noise-dampening case foam layers, premium PBT doubleshot keycaps, and customizable per-key dynamic RGB underglow.",
+    "specs": [
+      { "name": "Layout Style", "value": "75% ANSI Compact Form" },
+      { "name": "Switch Type", "value": "Custom Linear (Pre-lubed)" },
+      { "name": "Keycap Material", "value": "Double-shot PBT Keycaps" },
+      { "name": "Hot-swap Profile", "value": "3-pin / 5-pin Sockets" }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Terra Flask Lite",
+    "category": "Lifestyle",
+    "price": 49.00,
+    "rating": 4.6,
+    "reviews": 215,
+    "imageType": "flask",
+    "tag": "Eco Friendly",
+    "description": "Smart, double-walled vacuum-insulated water bottle made from premium 18/8 food-grade stainless steel. Features a cap-integrated UV-C purification light that sanitizes water in 60 seconds, and a temperature indicator touch screen.",
+    "specs": [
+      { "name": "Volume", "value": "650 ml / 22 oz" },
+      { "name": "Sanitization", "value": "UV-C LED (99.9% Efficacy)" },
+      { "name": "Thermal Retention", "value": "24h Cold / 12h Hot" },
+      { "name": "Material", "value": "18/8 Double Wall Stainless Steel" }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Lumina Glow Pod",
+    "category": "Lifestyle",
+    "price": 129.00,
+    "rating": 4.5,
+    "reviews": 83,
+    "imageType": "speaker",
+    "tag": "Trending",
+    "description": "Compact smart-speaker delivering 360-degree high-fidelity acoustics. Integrates a state-of-the-art visual projector creating atmospheric room-wide patterns synced to your tracks, plus native voice assistant support.",
+    "specs": [
+      { "name": "Acoustics", "value": "360° Omnidirectional Audio" },
+      { "name": "Projection Modality", "value": "Full-RGB LED Lens Module" },
+      { "name": "Smart Sync", "value": "AirPlay 2, Spotify Connect, Alexa" },
+      { "name": "Output Power", "value": "30W Peak Power System" }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Apex Wireless Mouse",
+    "category": "Premium Tech",
+    "price": 99.00,
+    "rating": 4.8,
+    "reviews": 110,
+    "imageType": "mouse",
+    "tag": "Speed Winner",
+    "description": "An ergonomic ultra-lightweight wireless gaming mouse designed for swift precision tracking. Employs a state-of-the-art 32,000 DPI sensor, custom optical mouse switches rated for 90M clicks, and high-frequency wireless polling.",
+    "specs": [
+      { "name": "Resolution", "value": "32,000 DPI Optical Sensor" },
+      { "name": "Weight Profile", "value": "58 Grams Ultra-lightweight" },
+      { "name": "Switch Lifespan", "value": "90 Million Click Optical" },
+      { "name": "Polling Rate", "value": "Up to 4,000Hz Support" }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "orderId": "VALO-1780986185424-975",
+    "timestamp": "2026-06-09T06:23:05.424Z",
+    "customer": {
+      "name": "Jordan Lee",
+      "email": "jordan@email.com",
+      "address": "789 Node Way",
+      "city": "Silicon Valley",
+      "zip": "94025"
+    },
+    "items": [
+      {
+        "product": {
+          "id": 1,
+          "name": "AeroPulse Watch",
+          "price": 299
+        },
+        "quantity": 1
+      }
+    ],
+    "summary": {
+      "subtotal": 299,
+      "shipping": 0,
+      "total": 299
+    }
+  }
+]
